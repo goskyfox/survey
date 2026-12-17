@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ec">
+<meta name="description" content="小小多山的台灣，探索台灣山岳、古道、人文與自然生態，從親山賞山開始認識深度台灣。">
+<title>小小多山的台灣｜一起去山裡玩</title>
+
+<style>
+:root {
+  --green: #315d49;
+  --green-dark: #214333;
+  --green-light: #dce9d7;
+  --cream: #f8f6ec;
+  --yellow: #f4d78c;
+  --orange: #e89a68;
+  --blue: #cce5e9;
+  --pink: #f3d9d0;
+  --text: #34483b;
+  --muted: #788477;
+  --white: #fffef9;
+  --radius: 24px;
+  --width: 1100px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--text);
+  font-family: "Noto Sans TC", "Microsoft JhengHei",
+    "PingFang TC", sans-serif;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+svg { display: block; max-width: 100%; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(var(--width), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+section { scroll-margin-top: 80px; }
+
+.section { padding: 80px 0; }
+
+.heading {
+  max-width: 650px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.heading .tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.heading h2 {
+  margin: 0 0 14px;
+  color: var(--green-dark);
+  font-size: clamp(27px, 4vw, 38px);
+  line-height: 1.4;
+}
+
+.heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 24px;
+  border: 2px solid var(--green);
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-light {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--green);
+}
+
+.btn-light:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--green-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--green);
+  color: white;
+}
+
+/* 導覽列 */
+.header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: rgba(248,246,236,.96);
+  border-bottom: 1px solid #e9e6d9;
+  backdrop-filter: blur(12px);
+}
+
+.nav {
+  display: flex;
+  min-height: 74px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-dark);
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.logo-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--yellow);
+}
+
+.logo-mark svg { width: 32px; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  transition: color .2s;
+}
+
+.nav-links a:hover { color: var(--orange); }
+
+.nav-links a.nav-contact-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: white;
+}
+
+.nav-links a.nav-contact-btn:hover {
+  background: var(--green-dark);
+  color: white;
+}
+
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #d9e0d3;
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--green);
+  cursor: pointer;
+}
+
+.menu-btn svg { width: 24px; }
+
+/* 首頁 */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: #d9e9e2;
+}
+
+.hero-inner {
+  position: relative;
+  display: grid;
+  min-height: 570px;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-block: 60px;
+}
+
+.hero-copy { position: relative; z-index: 2; }
+
+.hero-label {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.hero h1 {
+  margin: 0 0 22px;
+  color: var(--green-dark);
+  font-size: clamp(38px, 5.5vw, 65px);
+  font-weight: 900;
+  letter-spacing: -.03em;
+  line-height: 1.3;
+}
+
+.hero h1 span {
+  color: #d17e50;
+  white-space: nowrap;
+}
+
+.hero-copy p {
+  max-width: 430px;
+  margin: 0 0 28px;
+  color: #61766a;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-art {
+  position: relative;
+  width: 100%;
+}
+
+.hero-art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 台灣的山 */
+.intro { background: var(--white); }
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.island-art {
+  overflow: hidden;
+  border-radius: 45% 45% 28px 28px;
+  background: var(--blue);
+}
+
+.island-art svg { width: 100%; }
+
+.intro-copy h2 {
+  margin: 0 0 20px;
+  color: var(--green-dark);
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.4;
+}
+
+.intro-copy p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.intro-copy .btn { margin-top: 10px; }
+
+/* 山岳探索 */
+.mountains { background: var(--cream); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #e8e6da;
+  border-radius: var(--radius);
+  background: var(--white);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px #315d4915;
+}
+
+.card-art {
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+}
+
+.card-art svg {
+  width: 100%;
+  transition: transform .4s;
+}
+
+.card:hover .card-art svg { transform: scale(1.04); }
+
+.card-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.card-copy { padding: 24px; }
+
+.card-copy h3 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-size: 21px;
+}
+
+.card-copy p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* 古道 */
+.trails {
+  background: #e7eddf;
+}
+
+.trail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.trail-art {
+  overflow: hidden;
+  border-radius: 30px;
+  background: #c9dfcf;
+}
+
+.trail-art svg { width: 100%; }
+
+.trail-copy h2 {
+  margin: 0 0 20px;
+  color: var(--green-dark);
+  font-size: clamp(27px, 4vw, 38px);
+}
+
+.trail-copy p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.trail-points {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.trail-points div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.trail-points span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--green);
+}
+
+/* 生態 */
+.ecology { background: var(--white); }
+
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.eco-card {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: #f1f3e9;
+}
+
+.eco-card:nth-child(2) { background: #e6f0ee; }
+.eco-card:nth-child(3) { background: #f7ead9; }
+
+.eco-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 18px;
+  place-items: center;
+  border-radius: 20px;
+  background: var(--white);
+  font-size: 30px;
+}
+
+.eco-card h3 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-size: 19px;
+}
+
+.eco-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* 戶外活動 */
+.activities { background: var(--cream); }
+
+.activity-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.activity-copy h2 {
+  margin: 0 0 18px;
+  color: var(--green-dark);
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.activity-copy > p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.activity-list {
+  display: grid;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.activity-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.activity-item .eco-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  font-size: 24px;
+}
+
+.activity-item h3 {
+  margin: 0 0 3px;
+  color: var(--green);
+  font-size: 16px;
+}
+
+.activity-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.activity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.activity-art {
+  overflow: hidden;
+  border-radius: 45% 45% 28px 28px;
+  background: var(--blue);
+}
+
+.activity-art svg { width: 100%; }
+
+/* 聯繫我們表單區塊 */
+.contact {
+  background: var(--white);
+  border-top: 1px solid #e9e6d9;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .95fr 1.15fr;
+  align-items: start;
+  gap: 50px;
+}
+
+.contact-info .tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.contact-info h2 {
+  margin: 0 0 16px;
+  color: var(--green-dark);
+  font-size: clamp(28px, 4vw, 38px);
+  line-height: 1.4;
+}
+
+.contact-info > p {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: var(--cream);
+  border: 1px solid #e8e6da;
+}
+
+.contact-item-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--yellow);
+  font-size: 20px;
+}
+
+.contact-item h3 {
+  margin: 0 0 2px;
+  color: var(--green-dark);
+  font-size: 15px;
+}
+
+.contact-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-form-card {
+  padding: 36px;
+  border-radius: var(--radius);
+  background: var(--cream);
+  border: 1px solid #e8e6da;
+  box-shadow: 0 12px 30px #315d490d;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-group label .req {
+  color: #d17e50;
+  margin-left: 4px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #d5ddd0;
+  border-radius: 16px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.form-control::placeholder {
+  color: #9aa69a;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(49, 93, 73, 0.14);
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-submit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.form-hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.form-feedback {
+  display: none;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 14px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-feedback.show {
+  display: flex;
+}
+
+.form-feedback.error {
+  background: var(--pink);
+  color: #7c3525;
+}
+
+.feedback-reset {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* 結尾 */
+.cta {
+  padding: 60px 0;
+  background: var(--yellow);
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cta h2 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-size: clamp(25px, 4vw, 35px);
+}
+
+.cta p {
+  margin: 0;
+  color: #6f7256;
+  font-size: 14px;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer {
+  padding: 44px 0 24px;
+  background: var(--green-dark);
+  color: #e6eee5;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 35px;
+}
+
+.footer .logo { color: white; }
+
+.footer p {
+  max-width: 320px;
+  color: #c0d0c2;
+  font-size: 13px;
+}
+
+.footer h3 {
+  margin: 0 0 14px;
+  color: var(--yellow);
+  font-size: 14px;
+}
+
+.footer-links {
+  display: grid;
+  gap: 9px;
+}
+
+.footer-links a {
+  width: fit-content;
+  color: #cbd8cc;
+  font-size: 13px;
+}
+
+.footer-links a:hover { color: white; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff25;
+  color: #aebfb0;
+  font-size: 11px;
+}
+
+/* 懸浮按鈕列：聯絡按鈕與回到頂端 */
+.floating-actions {
+  position: fixed;
+  z-index: 15;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.float-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 18px;
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  background: var(--orange);
+  color: #213629;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 6px 18px #0002;
+  transition: transform .2s, background .2s;
+}
+
+.float-contact:hover {
+  transform: translateY(-2px);
+  background: var(--yellow);
+}
+
+.back-top {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: white;
+  box-shadow: 0 5px 16px #0002;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: .2s;
+  cursor: pointer;
+}
+
+.back-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+
+/* 玉山背景與網站主題控制 */
+.hero {
+  background:
+    linear-gradient(90deg, rgba(248,246,236,.94) 0%, rgba(248,246,236,.78) 48%, rgba(248,246,236,.18) 100%),
+    url("https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/63ea4f21-9121-4037-af28-6e76ce3f6688/dn21rhgldkk.png")
+    center center / cover no-repeat;
+}
+.hero-inner {
+  display: block;
+  min-height: 570px;
+  padding-block: 95px;
+}
+.hero-copy { max-width: 590px; }
+.hero-art { display: none; }
+
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-tool-btn {
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #cbd8cc;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-tool-btn:hover { background: var(--green-light); }
+.nav-tool-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* 深色主題 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --green: #a9c9ae;
+  --green-dark: #e1eee1;
+  --green-light: #334b3d;
+  --cream: #18251e;
+  --yellow: #665a38;
+  --orange: #e6a47d;
+  --blue: #29434a;
+  --pink: #513e39;
+  --text: #e1ebe1;
+  --muted: #b2c0b3;
+  --white: #24352b;
+}
+html[data-theme="dark"] body { background: var(--cream); color: var(--text); }
+html[data-theme="dark"] .header {
+  background: rgba(24,37,30,.96);
+  border-bottom-color: #405347;
+}
+html[data-theme="dark"] .nav-links { background: var(--cream); }
+html[data-theme="dark"] .nav-links a,
+html[data-theme="dark"] .logo,
+html[data-theme="dark"] .heading h2,
+html[data-theme="dark"] .intro-copy h2,
+html[data-theme="dark"] .trail-copy h2,
+html[data-theme="dark"] .activity-copy h2,
+html[data-theme="dark"] .contact-info h2,
+html[data-theme="dark"] .contact-item h3,
+html[data-theme="dark"] .form-group label,
+html[data-theme="dark"] .card-copy h3,
+html[data-theme="dark"] .eco-card h3 { color: var(--green-dark); }
+html[data-theme="dark"] .nav-links a.nav-contact-btn {
+  background: #405b48;
+  color: #f0f5ed;
+}
+html[data-theme="dark"] .intro,
+html[data-theme="dark"] .ecology,
+html[data-theme="dark"] .contact,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .eco-card { background: var(--white); }
+html[data-theme="dark"] .contact { border-top-color: #405347; }
+html[data-theme="dark"] .contact-item,
+html[data-theme="dark"] .contact-form-card {
+  background: var(--cream);
+  border-color: #405347;
+}
+html[data-theme="dark"] .form-control {
+  background: #24352b;
+  border-color: #4c6254;
+  color: #e1ebe1;
+}
+html[data-theme="dark"] .form-feedback {
+  background: #334b3d;
+  color: #e1eee1;
+}
+html[data-theme="dark"] .form-feedback.error {
+  background: #513e39;
+  color: #f7d6cd;
+}
+html[data-theme="dark"] .mountains,
+html[data-theme="dark"] .activities { background: var(--cream); }
+html[data-theme="dark"] .trails { background: #22372b; }
+html[data-theme="dark"] .cta { background: #51482f; }
+html[data-theme="dark"] .cta h2 { color: #fff0c8; }
+html[data-theme="dark"] .cta p { color: #e1d7b8; }
+html[data-theme="dark"] .hero {
+  background:
+    linear-gradient(90deg, rgba(18,31,24,.91) 0%, rgba(18,31,24,.72) 48%, rgba(18,31,24,.18) 100%),
+    url("https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/63ea4f21-9121-4037-af28-6e76ce3f6688/dn21rhgldkk.png")
+    center center / cover no-repeat;
+}
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero-copy p { color: #f0f5ed; }
+html[data-theme="dark"] .hero h1 span { color: #f2b58d; }
+html[data-theme="dark"] .hero-label { background: #263b2e; color: #dcebdc; }
+html[data-theme="dark"] .nav-tool-btn {
+  background: #2c4033;
+  border-color: #607866;
+  color: #e4eee3;
+}
+html[data-theme="dark"] .nav-tool-btn:hover { background: #405b48; }
+html[data-theme="dark"] .card { border-color: #405347; }
+html[data-theme="dark"] .menu-btn { background: #2c4033; color: #e4eee3; border-color: #607866; }
+
+@media (max-width: 920px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 13px; }
+}
+
+@media (max-width: 850px) {
+  .nav-tools { gap: 5px; }
+  .nav-tool-btn { padding: 7px 9px; font-size: 11px; }
+  .hero-inner { min-height: 500px; }
+  .intro-layout, .trail-layout, .activity-layout, .contact-layout {
+    gap: 35px;
+  }
+  .card-grid { gap: 14px; }
+  .card-copy { padding: 18px; }
+}
+
+/* 手機 */
+@media (max-width: 680px) {
+  html { scroll-padding-top: 68px; }
+  .container { width: calc(100% - 36px); }
+  .section { padding: 58px 0; }
+
+  .heading {
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .heading h2 { font-size: 28px; }
+  .heading p { font-size: 14px; }
+
+  .nav { min-height: 66px; flex-wrap: wrap; }
+  .logo { font-size: 15px; }
+  .logo-mark { width: 36px; height: 36px; }
+
+  .menu-btn { display: grid; }
+
+  .nav-tools {
+    order: 3;
+    width: 100%;
+    padding: 0 0 10px;
+  }
+  .nav-tool-btn { flex: 1; }
+
+  .nav-links {
+    position: absolute;
+    top: 66px;
+    right: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 22px 20px;
+    border-bottom: 1px solid #e9e6d9;
+    background: var(--cream);
+    box-shadow: 0 12px 20px #315d4910;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: .2s;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    padding: 12px 4px;
+    border-bottom: 1px solid #e9e6d9;
+    font-size: 14px;
+  }
+
+  .nav-links a.nav-contact-btn {
+    margin-top: 10px;
+    text-align: center;
+    border-bottom: 0;
+  }
+
+  html[data-theme="dark"] .nav-links {
+    border-bottom-color: #405347;
+  }
+
+  /* 手機首頁 */
+  .hero-inner {
+    min-height: 520px;
+    padding: 65px 0 45px;
+  }
+
+  .hero-copy { max-width: 100%; }
+  .hero { background-position: 58% center; }
+  html[data-theme="dark"] .hero { background-position: 58% center; }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 55px);
+  }
+
+  .hero-copy p { font-size: 14px; }
+
+  .hero-actions .btn {
+    min-height: 45px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+
+  .intro-layout, .trail-layout, .activity-layout, .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .island-art svg { max-height: 350px; }
+  .intro-copy h2 { font-size: 30px; }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .card {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    align-items: stretch;
+  }
+
+  .card-art { display: flex; align-items: center; }
+  .card-art svg { height: 100%; }
+  .card-copy { padding: 20px 16px; }
+  .card-copy h3 { font-size: 18px; }
+  .card-copy p { font-size: 13px; }
+
+  .trail-copy h2 { font-size: 29px; }
+  .trail-copy p { font-size: 14px; }
+
+  .eco-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  .eco-card {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 0 16px;
+    padding: 22px;
+  }
+
+  .eco-icon {
+    grid-row: span 2;
+    margin: 0;
+  }
+
+  .eco-card h3 { margin: 0 0 7px; }
+  .eco-card p { font-size: 13px; }
+
+  .activity-copy h2 { font-size: 30px; }
+  .activity-art svg { max-height: 440px; }
+
+  .contact-form-card { padding: 24px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+
+  .cta { padding: 42px 0; }
+  .cta-inner { align-items: flex-start; flex-direction: column; }
+  .cta h2 { font-size: 27px; }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 18px;
+  }
+
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-bottom { flex-direction: column; }
+}
+
+@media (max-width: 380px) {
+  .card { grid-template-columns: 1fr; }
+  .card-art svg { height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <nav class="nav container" aria-label="主要導覽">
+    <a class="logo" href="#home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40">
+          <path d="M2 33L14 12L22 24L29 15L38 33Z" fill="#4f805f"/>
+          <path d="M14 12L19 21L13 18L8 28H4Z" fill="#fffef9"/>
+          <path d="M29 15L38 33H24L29 15Z" fill="#315d49"/>
+        </svg>
+      </span>
+      小小多山的台灣
+    </a>
+
+    <button class="menu-btn" aria-label="開啟選單"
+      aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round">
+        <path d="M4 7H20M4 12H20M4 17H20"/>
+      </svg>
+    </button>
+
+    <div class="nav-links" id="nav-links">
+      <a href="#about">認識台灣</a>
+      <a href="#mountains">山岳小旅行</a>
+      <a href="#trails">古道故事</a>
+      <a href="#ecology">山林朋友</a>
+      <a href="#activities">一起去山裡玩</a>
+      <a href="#contact" class="nav-contact-btn">聯繫我們</a>
+    </div>
+
+    <div class="nav-tools" aria-label="網站偏好設定">
+      <button class="nav-tool-btn" id="musicToggle" type="button"
+        aria-pressed="false">♫ 開啟音樂</button>
+      <button class="nav-tool-btn" id="themeToggle" type="button"
+        aria-label="切換深淺色主題">🌙 深色模式</button>
+    </div>
+  </nav>
+</header>
+
+<audio id="bgMusic" loop preload="none">
+  <source src="https://img.ai365.fans/artworks/63ea4f21-9121-4037-af28-6e76ce3f6688/etqqqa4s9kb.mp3" type="audio/mpeg">
+</audio>
+
+<main>
+
+<!-- 首頁 -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-label">一座小島，藏著好多山</div>
+      <h1>小小多山的<br><span>台灣！</span></h1>
+      <p>
+        台灣不大，山卻好多好多。
+        有高高的山、綠綠的森林，
+        還有藏著故事的古道。
+        一起走進山裡，發現台灣的可愛與美好。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#mountains">出發去看山 ↗</a>
+        <a class="btn btn-outline" href="#contact">寫信給山林小隊 ✉</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 560 470" role="img"
+        aria-label="可愛的台灣島與層疊的山巒">
+        <circle cx="440" cy="80" r="42" fill="#f4d78c"/>
+        <g fill="#fffef9">
+          <ellipse cx="105" cy="100" rx="48" ry="18"/>
+          <circle cx="85" cy="85" r="23"/>
+          <circle cx="120" cy="80" r="28"/>
+          <ellipse cx="440" cy="175" rx="38" ry="15"/>
+          <circle cx="425" cy="163" r="20"/>
+          <circle cx="452" cy="160" r="22"/>
+        </g>
+        <path d="M0 285L100 165L185 245L295 110L410 245L490 155L560 250V470H0Z" fill="#b6d1b7"/>
+        <path d="M0 340L115 220L210 310L325 165L455 310L520 235L560 280V470H0Z" fill="#83b18a"/>
+        <path d="M0 395L105 290L210 380L330 235L450 365L560 295V470H0Z" fill="#4f805f"/>
+        <path d="M0 435L150 350L250 420L375 310L480 415L560 365V470H0Z" fill="#315d49"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 認識台灣 -->
+<section class="section intro" id="about">
+  <div class="container intro-layout">
+    <div class="island-art">
+      <svg viewBox="0 0 440 440" role="img"
+        aria-label="台灣島嶼、山巒與雲朵的插畫">
+        <rect width="440" height="440" rx="30" fill="#cce5e9"/>
+        <circle cx="340" cy="85" r="36" fill="#f4d78c"/>
+        <g fill="#fffef9">
+          <ellipse cx="90" cy="95" rx="43" ry="15"/>
+          <circle cx="75" cy="83" r="20"/>
+          <circle cx="108" cy="80" r="23"/>
+        </g>
+        <path d="M0 230L100 130L180 210L290 110L440 240V440H0Z"
+          fill="#b6d1b7"/>
+        <path d="M0 300L120 200L210 290L330 170L440 280V440H0Z"
+          fill="#83b18a"/>
+        <path d="M0 360L100 280L220 360L350 250L440 340V440H0Z"
+          fill="#4f805f"/>
+        <path d="M0 405L160 340L260 400L390 320L440 350V440H0Z"
+          fill="#315d49"/>
+        <path d="M204 170C216 154 231 164 230 181
+          C230 197 219 210 215 229
+          C210 249 205 270 193 286
+          C184 299 173 291 177 275
+          C181 255 192 240 195 220
+          C200 201 194 184 204 170Z"
+          fill="#f4d78c" stroke="#fffef9" stroke-width="4"/>
+        <path d="M188 220L200 199L212 220Z" fill="#4f805f"/>
+        <path d="M182 253L194 233L206 253Z" fill="#4f805f"/>
+        <path d="M172 284L184 264L196 284Z" fill="#4f805f"/>
+        <g fill="#e89a68">
+          <circle cx="90" cy="340" r="6"/>
+          <circle cx="100" cy="334" r="6"/>
+          <circle cx="95" cy="344" r="6"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="intro-copy">
+      <h2>小小一座島，<br>有好多好多山。</h2>
+      <p>
+        台灣是一座被山岳環抱的島嶼。
+        從海邊一路往山裡走，
+        會遇見綠色的森林、清清的溪流，
+        還有住在山裡的動植物。
+      </p>
+      <p>
+        每一座山都有自己的樣子，
+        每一條步道都有自己的故事。
+        讓我們一起用腳步認識台灣，
+        發現這座小島的大大驚喜。
+      </p>
+      <a class="btn" href="#mountains">來認識台灣的山 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 山岳探索 -->
+<section class="section mountains" id="mountains">
+  <div class="container">
+    <div class="heading">
+      <div class="tag">MOUNTAIN EXPLORATION</div>
+      <h2>台灣的山，有好多種樣子</h2>
+      <p>有的高高聳立，有的綠意盎然，還有藏著溪流的小小山谷。</p>
+    </div>
+
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-art">
+          <span class="card-label">高高的山</span>
+          <svg viewBox="0 0 400 250" role="img" aria-label="高山與雲朵">
+            <rect width="400" height="250" fill="#dce9e8"/>
+            <circle cx="330" cy="55" r="27" fill="#f4d78c"/>
+            <path d="M0 180L90 70L160 160L245 40L400 185V250H0Z" fill="#a9c7b3"/>
+            <path d="M0 220L115 120L210 220L310 100L400 195V250H0Z" fill="#78a486"/>
+            <path d="M0 250L140 175L235 230L330 150L400 205V250Z" fill="#315d49"/>
+            <path d="M225 67L245 40L267 76L249 67L240 77Z" fill="#fffef9"/>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3>高高的山</h3>
+          <p>走進群峰之間，看見雲海、日出與遼闊的山景。</p>
+          <a class="card-link" href="#activities">去看看高山 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <span class="card-label">綠綠的森林</span>
+          <svg viewBox="0 0 400 250" role="img" aria-label="綠色森林與山徑">
+            <rect width="400" height="250" fill="#dce9e8"/>
+            <path d="M0 160L100 70L190 160L290 45L400 160V250H0Z" fill="#b6d1b7"/>
+            <path d="M0 205L110 130L210 205L310 105L400 205V250H0Z" fill="#83b18a"/>
+            <path d="M0 250L130 180L260 250L360 165L400 200V250Z" fill="#315d49"/>
+            <g fill="#214333">
+              <path d="M30 250V100L75 35L120 100V250Z"/>
+              <path d="M275 250V95L320 30L365 95V250Z"/>
+              <path d="M120 250V160L155 105L190 160V250Z"/>
+            </g>
+            <path d="M190 250L215 190L230 170L245 190L275 250Z" fill="#e6d9b9"/>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3>綠綠的森林</h3>
+          <p>沿著森林小路慢慢走，聽鳥叫、聞草香，感受山林的呼吸。</p>
+          <a class="card-link" href="#activities">去森林散步 →</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-art">
+          <span class="card-label">清清的溪谷</span>
+          <svg viewBox="0 0 400 250" role="img" aria-label="山谷中的溪流">
+            <rect width="400" height="250" fill="#dce9e8"/>
+            <path d="M0 160L100 55L180 155L280 45L400 165V250H0Z" fill="#b6d1b7"/>
+            <path d="M0 200L130 100L220 210L330 95L400 180V250H0Z" fill="#83b18a"/>
+            <path d="M0 250L120 180L250 250L360 170L400 200V250Z" fill="#315d49"/>
+            <path d="M180 250L205 185L230 155L250 185L285 250Z" fill="#fffef9"/>
+            <path d="M205 250L218 200L235 180L247 205L265 250Z" fill="#9ecbd4"/>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3>清清的溪谷</h3>
+          <p>走近溪流與岩壁，看看山水如何慢慢雕刻出美麗的風景。</p>
+          <a class="card-link" href="#activities">去溪谷探險 →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 古道 -->
+<section class="section trails" id="trails">
+  <div class="container trail-layout">
+    <div class="trail-art">
+      <svg viewBox="0 0 600 440" role="img" aria-label="穿越山林的古道">
+        <rect width="600" height="440" fill="#cce5e9"/>
+        <circle cx="460" cy="75" r="35" fill="#f4d78c"/>
+        <path d="M0 230L120 80L230 220L370 65L600 240V440H0Z" fill="#b6d1b7"/>
+        <path d="M0 300L140 170L260 300L430 150L600 310V440H0Z" fill="#83b18a"/>
+        <path d="M0 370L130 260L260 370L440 240L600 350V440H0Z" fill="#4f805f"/>
+        <g fill="#315d49">
+          <path d="M0 440V230L50 150L100 230V440Z"/>
+          <path d="M90 440V280L135 200L180 280V440Z"/>
+          <path d="M420 440V260L470 180L520 260V440Z"/>
+          <path d="M510 440V220L555 150L600 220V440Z"/>
+        </g>
+        <path d="M200 440Q245 370 290 350T350 270Q330 230 300 200"
+          fill="none" stroke="#d8c39d" stroke-width="40" stroke-linecap="round"/>
+        <path d="M200 440Q245 370 290 350T350 270Q330 230 300 200"
+          fill="none" stroke="#f5e8ca" stroke-width="28" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="trail-copy">
+      <h2>山裡的小路，<br>藏著大大的故事。</h2>
+      <p>
+        古道是以前的人走過的路。
+        有人沿著山路去探親、做生意，
+        也有人在山裡生活、耕作。
+      </p>
+      <p>
+        今天，我們沿著這些小路慢慢走，
+        看看老石階、古老的聚落，
+        聽聽土地留下來的故事。
+      </p>
+      <div class="trail-points">
+        <div><span>✓</span>認識台灣古道的歷史</div>
+        <div><span>✓</span>探索山林裡的人文故事</div>
+        <div><span>✓</span>用友善的方式親近自然</div>
+      </div>
+      <a class="btn" href="#activities">一起去走古道 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 生態 -->
+<section class="section ecology" id="ecology">
+  <div class="container">
+    <div class="heading">
+      <div class="tag">LITTLE MOUNTAIN FRIENDS</div>
+      <h2>山裡住著好多好朋友</h2>
+      <p>山林不只是風景，也是許多生命一起生活的家。</p>
+    </div>
+
+    <div class="eco-grid">
+      <article class="eco-card">
+        <div class="eco-icon" aria-hidden="true">🌳</div>
+        <h3>森林植物</h3>
+        <p>從低低的樹叢到高高的森林，認識不同山林裡的植物朋友。</p>
+      </article>
+      <article class="eco-card">
+        <div class="eco-icon" aria-hidden="true">🦋</div>
+        <h3>野生動物</h3>
+        <p>觀察鳥兒、蝴蝶與山林動物，記得保持距離，不打擾牠們。</p>
+      </article>
+      <article class="eco-card">
+        <div class="eco-icon" aria-hidden="true">🍃</div>
+        <h3>友善山林</h3>
+        <p>不留下垃圾、不摘花草、不餵食野生動物，一起守護自然。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 戶外活動 -->
+<section class="section activities" id="activities">
+  <div class="container activity-layout">
+    <div class="activity-copy">
+      <h2>穿上鞋子，<br>一起去山裡玩！</h2>
+      <p>
+        不一定要爬很高的山，
+        也可以在森林裡散散步，
+        看看花草、聽聽鳥叫。
+        讓每一次親近自然，都成為一段快樂的小旅行。
+      </p>
+
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="eco-icon" aria-hidden="true">🥾</div>
+          <div>
+            <h3>山岳健行</h3>
+            <p>選擇適合自己的步道，慢慢探索山林。</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="eco-icon" aria-hidden="true">🌿</div>
+          <div>
+            <h3>森林散步</h3>
+            <p>放慢腳步，感受森林裡的清新空氣。</p>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="eco-icon" aria-hidden="true">🔎</div>
+          <div>
+            <h3>自然觀察</h3>
+            <p>帶著好奇心，發現山林裡的小小驚喜。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="activity-actions">
+        <a class="btn" href="#contact">預約或詢問山旅 ✉</a>
+        <a class="btn btn-outline" href="#mountains">挑選想去的地方</a>
+      </div>
+    </div>
+
+    <div class="activity-art">
+      <svg viewBox="0 0 440 520" role="img" aria-label="小小登山者走在山林步道上">
+        <rect width="440" height="520" fill="#cce5e9"/>
+        <circle cx="345" cy="75" r="32" fill="#f4d78c"/>
+        <path d="M0 260L90 130L170 260L280 90L440 270V520H0Z" fill="#b6d1b7"/>
+        <path d="M0 340L120 220L220 340L330 190L440 340V520H0Z" fill="#83b18a"/>
+        <path d="M0 420L100 330L220 420L350 300L440 400V520H0Z" fill="#4f805f"/>
+        <g fill="#315d49">
+          <path d="M0 520V300L45 220L90 300V520Z"/>
+          <path d="M70 520V370L110 290L150 370V520Z"/>
+          <path d="M300 520V350L345 260L390 350V520Z"/>
+          <path d="M370 520V300L405 230L440 300V520Z"/>
+        </g>
+        <path d="M130 520Q190 430 215 380T260 300L280 270L300 300L285 350Q270 420 330 520Z"
+          fill="#e7d8b8"/>
+        <!-- 登山小人物 -->
+        <circle cx="220" cy="305" r="13" fill="#e89a68"/>
+        <path d="M209 320L231 320L240 365H200Z" fill="#f4d78c"/>
+        <path d="M209 330L190 350L196 356L216 340Z" fill="#e89a68"/>
+        <path d="M230 330L248 347L242 354L223 340Z" fill="#e89a68"/>
+        <path d="M207 365L201 398H211L219 367Z" fill="#315d49"/>
+        <path d="M222 365L228 398H238L231 365Z" fill="#315d49"/>
+        <rect x="210" y="323" width="21" height="33" rx="7" fill="#e89a68"/>
+        <path d="M200 398H213M227 398H240" stroke="#315d49"
+          stroke-width="6" stroke-linecap="round"/>
+        <g fill="#e89a68">
+          <circle cx="110" cy="425" r="5"/>
+          <circle cx="120" cy="419" r="5"/>
+          <circle cx="115" cy="429" r="5"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 聯繫我們表單區塊 -->
+<section class="section contact" id="contact">
+  <div class="container contact-layout">
+    <div class="contact-info">
+      <div class="tag">CONTACT US</div>
+      <h2>想一起去山裡玩？<br>寫信告訴我們吧！</h2>
+      <p>
+        無論是想詢問適合初學者的森林步道、報名親子自然觀察活動，
+        或是分享你最喜歡的台灣山岳故事，都歡迎隨時與我們聯繫。
+      </p>
+
+      <div class="contact-cards">
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">📮</div>
+          <div>
+            <h3>山林信箱</h3>
+            <p>hello@littlemountain.tw</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">🌲</div>
+          <div>
+            <h3>服務時間</h3>
+            <p>週一至週五 09:30 – 18:00（假日通常在山裡散步）</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon" aria-hidden="true">🧭</div>
+          <div>
+            <h3>小隊據點</h3>
+            <p>台灣・被群山環抱的美麗小島</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <form id="contactForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="senderName">你的名字<span class="req">*</span></label>
+            <input class="form-control" type="text" id="senderName" name="senderName"
+              placeholder="例如：林小山" required>
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">電子信箱<span class="req">*</span></label>
+            <input class="form-control" type="email" id="senderEmail" name="senderEmail"
+              placeholder="name@example.com" required>
+          </div>
+
+          <div class="form-group full">
+            <label for="topicSelect">想聊的主題</label>
+            <select class="form-control" id="topicSelect" name="topicSelect">
+              <option value="山岳小旅行諮詢">🥾 山岳小旅行與步道推薦</option>
+              <option value="古道故事與導覽">📜 古道故事與文化導覽</option>
+              <option value="親子生態觀察活動">🦋 親子森林與生態觀察活動</option>
+              <option value="合作提案與其他建議">💌 合作提案或其他建議</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="senderMessage">想說的話<span class="req">*</span></label>
+            <textarea class="form-control" id="senderMessage" name="senderMessage"
+              placeholder="告訴我們你想去哪座山、預計同行的人數，或任何好奇的問題..." required></textarea>
+          </div>
+        </div>
+
+        <div class="form-submit-row">
+          <span class="form-hint">標示 * 為必填欄位，我們將於 1–2 個工作天內回覆。</span>
+          <button class="btn" type="submit" id="submitBtn">送出山林訊息 ✉</button>
+        </div>
+
+        <div class="form-feedback" id="formFeedback" role="status" aria-live="polite">
+          <span id="feedbackText"></span>
+          <button type="button" class="feedback-reset" id="resetFeedbackBtn">再寫一封</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 結尾 -->
+<section class="cta">
+  <div class="container cta-inner">
+    <div>
+      <h2>小小多山的台灣，等你來發現！</h2>
+      <p>從一座小山開始，慢慢認識這片土地。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="#mountains">出發去看山 ↗</a>
+      <a class="btn" href="#contact">聯繫山林小隊 ✉</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="logo" href="#home">
+          <span class="logo-mark" aria-hidden="true">⛰</span>
+          小小多山的台灣
+        </a>
+        <p>
+          親山、賞山，認識深度台灣。<br>
+          從自然生態到山域人文，<br>
+          一起發現這座島嶼的美好。
+        </p>
+      </div>
+
+      <div>
+        <h3>逛逛台灣的山</h3>
+        <div class="footer-links">
+          <a href="#about">認識台灣</a>
+          <a href="#mountains">山岳小旅行</a>
+          <a href="#trails">古道故事</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>山裡的小旅行</h3>
+        <div class="footer-links">
+          <a href="#ecology">山林朋友</a>
+          <a href="#activities">戶外休閒活動</a>
+          <a href="#contact">聯繫我們</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> 小小多山的台灣</span>
+      <span>珍惜自然・尊重土地・友善山林</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 右下角懸浮按鈕：快速聯繫與回到頂端 -->
+<div class="floating-actions">
+  <a class="float-contact" href="#contact" aria-label="前往聯繫我們表單">
+    <span>✉</span> 聯繫我們
+  </a>
+  <button class="back-top" type="button" aria-label="回到頂端">
+    ↑
+  </button>
+</div>
+
+<script>
+  // 手機版選單
+  const menuBtn = document.querySelector(".menu-btn");
+  const navLinks = document.querySelector(".nav-links");
+
+  function closeMenu() {
+    navLinks.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "開啟選單");
+  }
+
+  menuBtn.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(opened));
+    menuBtn.setAttribute(
+      "aria-label",
+      opened ? "關閉選單" : "開啟選單"
+    );
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("click", event => {
+    if (!navLinks.contains(event.target) &&
+        !menuBtn.contains(event.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 680) closeMenu();
+  });
+
+  // 回到頂端
+  const backTop = document.querySelector(".back-top");
+
+  function updateBackTop() {
+    backTop.classList.toggle("visible", window.scrollY > 350);
+  }
+
+  window.addEventListener("scroll", updateBackTop, { passive: true });
+
+  backTop.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth"
+    });
+  });
+
+  // 聯繫表單驗證與送出至 Google 試算表 (GAS)
+  const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxFz5IXD57gCk9MfoOg0KcD4NvZZ1aai6fp4v85LZpCjLOU_mORYrQqhoWeqmj1mbH3FQ/exec";
+  const contactForm = document.querySelector("#contactForm");
+  const submitBtn = document.querySelector("#submitBtn");
+  const formFeedback = document.querySelector("#formFeedback");
+  const feedbackText = document.querySelector("#feedbackText");
+  const resetFeedbackBtn = document.querySelector("#resetFeedbackBtn");
+
+  contactForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const name = document.querySelector("#senderName").value.trim();
+    const email = document.querySelector("#senderEmail").value.trim();
+    const topic = document.querySelector("#topicSelect").value;
+    const message = document.querySelector("#senderMessage").value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name || !email || !message) {
+      formFeedback.className = "form-feedback error show";
+      feedbackText.textContent = "請填寫名字、電子信箱與想說的話喔！";
+      resetFeedbackBtn.style.display = "none";
+      return;
+    }
+
+    if (!emailPattern.test(email)) {
+      formFeedback.className = "form-feedback error show";
+      feedbackText.textContent = "電子信箱格式似乎不太正確，請再確認一下。";
+      resetFeedbackBtn.style.display = "none";
+      return;
+    }
+
+    // 進入傳送中狀態，防止重複點擊
+    const originalBtnText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = "0.7";
+    submitBtn.style.cursor = "not-allowed";
+    submitBtn.textContent = "山林信鴿傳送中...";
+    formFeedback.classList.remove("show");
+
+    try {
+      // 使用 URLSearchParams 產生 application/x-www-form-urlencoded 格式，避開 CORS 預檢 (Preflight) 錯誤
+      const payload = new URLSearchParams({
+        name: name,
+        email: email,
+        topic: topic,
+        message: message
+      });
+
+      const response = await fetch(GAS_WEB_APP_URL, {
+        method: "POST",
+        body: payload
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP 錯誤狀態碼：${response.status}`);
+      }
+
+      const result = await response.json();
+
+      if (result.status === "success") {
+        formFeedback.className = "form-feedback show";
+        feedbackText.textContent = `謝謝 ${name}！我們已收到你關於「${topic}」的訊息並記錄下來，會盡快回覆至 ${email}。`;
+        resetFeedbackBtn.style.display = "inline-block";
+        contactForm.reset();
+      } else {
+        throw new Error(result.message || "試算表寫入發生異常");
+      }
+    } catch (error) {
+      console.error("表單送出失敗：", error);
+      formFeedback.className = "form-feedback error show";
+      feedbackText.textContent = "哎呀，山區訊號似乎不太穩定，訊息暫時無法送出，請稍後再試一次！";
+      resetFeedbackBtn.style.display = "none";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = "";
+      submitBtn.style.cursor = "";
+      submitBtn.textContent = originalBtnText;
+    }
+  });
+
+  resetFeedbackBtn.addEventListener("click", () => {
+    formFeedback.classList.remove("show");
+    document.querySelector("#senderName").focus();
+  });
+
+  // 背景音樂：由使用者主動開啟，避免未經同意自動播放
+  const bgMusic = document.querySelector("#bgMusic");
+  const musicToggle = document.querySelector("#musicToggle");
+
+  musicToggle.addEventListener("click", async () => {
+    if (bgMusic.paused) {
+      try {
+        await bgMusic.play();
+        musicToggle.textContent = "♫ 暫停音樂";
+        musicToggle.setAttribute("aria-pressed", "true");
+      } catch (error) {
+        musicToggle.textContent = "音樂載入失敗";
+        musicToggle.setAttribute("aria-pressed", "false");
+      }
+    } else {
+      bgMusic.pause();
+      musicToggle.textContent = "♫ 開啟音樂";
+      musicToggle.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  // 深淺色主題：記住使用者上次選擇
+  const themeToggle = document.querySelector("#themeToggle");
+  const savedTheme = localStorage.getItem("taiwan-mountain-theme");
+  const initialTheme = savedTheme === "dark" ? "dark" : "light";
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("taiwan-mountain-theme", theme);
+    themeToggle.textContent = theme === "dark" ? "☀️ 淺色模式" : "🌙 深色模式";
+    themeToggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "切換為淺色模式" : "切換為深色模式"
+    );
+  }
+
+  applyTheme(initialTheme);
+
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    applyTheme(current === "dark" ? "light" : "dark");
+  });
+
+  // 自動更新年份
+  document.querySelector("#year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
