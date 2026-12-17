@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BESTEA 佳葉龍茶 (GABA 茶) - 專屬品味互動測驗</title>
+    <!-- 引入 Google Fonts 典雅襯線與無襯線字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* =========================================
+           設計系統變數 (呼應 BESTEA 佳葉龍茶新視覺)
+           ========================================= */
+        :root {
+            --color-indigo: #5E6440;      /* 典雅橄欖深綠 */
+            --color-indigo-dark: #3A3A28; /* 溫潤深褐墨色 */
+            --color-amber: #97A648;       /* BESTEA 抹茶罐綠 */
+            --color-amber-light: #AEBC60;
+            --color-paper: #F5F3EE;       /* 柔和米白背景 */
+            --color-white: #FFFFFF;
+            --color-ink: #333326;         /* 深茶墨黑 */
+            --color-ink-muted: #6B6B58;
+            --color-border: #DFDCD2;
+            --shadow-soft: 0 12px 32px rgba(94, 100, 64, 0.08);
+            --shadow-hover: 0 16px 40px rgba(151, 166, 72, 0.16);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--color-paper);
+            color: var(--color-ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            position: relative;
+            overflow-x: hidden;
+            /* 細微宣紙紋理漸層 */
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(151, 166, 72, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(94, 100, 64, 0.07) 0%, transparent 45%);
+        }
+
+        /* 背景水墨山形 SVG */
+        .bg-mountains {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 36vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.16;
+        }
+
+        /* 主容器卡片 */
+        .game-wrapper {
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+            padding: 36px 32px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        @media (max-width: 540px) {
+            .game-wrapper {
+                padding: 24px 20px;
+            }
+        }
+
+        /* 頂部品牌識別 */
+        .brand-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 14px;
+            margin-bottom: 24px;
+        }
+
+        .brand-name {
+            font-family: 'Noto Serif TC', serif;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--color-indigo-dark);
+            letter-spacing: 0.14em;
+        }
+
+        .seal-tag {
+            background: var(--color-indigo);
+            color: var(--color-white);
+            font-size: 0.72rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+
+        /* 畫面切換動畫 */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .screen.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 首頁樣式 */
+        .intro-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .screen.active.intro-screen {
+            display: flex;
+        }
+
+        .icon-circle {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F0EFE6 0%, #E6E8D8 100%);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            box-shadow: inset 0 2px 6px rgba(94, 100, 64, 0.08);
+        }
+
+        .serif-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.75rem;
+            color: var(--color-indigo-dark);
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 480px) {
+            .serif-title {
+                font-size: 1.45rem;
+            }
+        }
+
+        .intro-desc {
+            color: var(--color-ink-muted);
+            font-size: 0.96rem;
+            line-height: 1.75;
+            max-width: 480px;
+            margin-bottom: 24px;
+        }
+
+        /* 首頁四大特色圖示 (呼應圖片視覺) */
+        .feature-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 480px;
+            margin-bottom: 28px;
+        }
+
+        .feature-pill {
+            background: var(--color-paper);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 12px 6px;
+            font-size: 0.78rem;
+            color: var(--color-indigo-dark);
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .feature-pill span.icon {
+            font-size: 1.25rem;
+        }
+
+        @media (max-width: 480px) {
+            .feature-pills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 按鈕樣式 */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-indigo) 0%, #4A4F32 100%);
+            color: var(--color-white);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(94, 100, 64, 0.24);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(94, 100, 64, 0.32);
+            background: linear-gradient(135deg, #6B724A 0%, #525737 100%);
+        }
+
+        .btn-secondary {
+            background: var(--color-paper);
+            color: var(--color-indigo-dark);
+            border: 1px solid var(--color-border);
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-secondary:hover {
+            background: #EAE7DD;
+            border-color: var(--color-indigo);
+        }
+
+        /* 測驗進度條 */
+        .progress-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--color-ink-muted);
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #EAE7DD;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--color-amber) 0%, var(--color-indigo) 100%);
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .question-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.32rem;
+            color: var(--color-indigo-dark);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .option-card {
+            background: var(--color-white);
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 16px 18px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: var(--transition);
+        }
+
+        .option-card:hover {
+            border-color: var(--color-amber);
+            background: #FBFBF6;
+            transform: translateX(4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .option-emoji {
+            font-size: 1.5rem;
+            width: 42px;
+            height: 42px;
+            background: var(--color-paper);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-text strong {
+            display: block;
+            font-size: 0.98rem;
+            color: var(--color-indigo-dark);
+            margin-bottom: 2px;
+        }
+
+        .option-text span {
+            font-size: 0.82rem;
+            color: var(--color-ink-muted);
+            line-height: 1.4;
+        }
+
+        /* 結果頁面樣式 */
+        .result-header {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            background: #EEF0E0;
+            color: var(--color-indigo);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            letter-spacing: 0.06em;
+        }
+
+        .result-en {
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            color: var(--color-amber);
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .result-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 580px) {
+            .result-content {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        /* 模擬茶罐視覺卡 (呼應 BESTEA 圓柱形綠茶罐) */
+        .tea-visual-box {
+            background: var(--color-paper);
+            border-radius: var(--radius-md);
+            padding: 24px 16px;
+            text-align: center;
+            border: 1px solid var(--color-border);
+        }
+
+        .mock-can {
+            width: 112px;
+            height: 176px;
+            margin: 0 auto 14px;
+            background: linear-gradient(90deg, #8D9C41 0%, #B4C364 38%, #A4B252 68%, #7E8C37 100%);
+            border-radius: 8px 8px 12px 12px;
+            box-shadow: 10px 12px 22px rgba(58, 58, 40, 0.16);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 5px solid #6B5335;
+        }
+
+        .mock-can-lid {
+            width: 100%;
+            height: 30px;
+            border-bottom: 1.5px solid rgba(255, 255, 255, 0.35);
+            background: linear-gradient(90deg, #95A346 0%, #BBC96B 40%, #83913A 100%);
+        }
+
+        .mock-can-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.96);
+            padding: 8px;
+        }
+
+        .mock-can-logo {
+            width: 38px;
+            height: 38px;
+            border: 1.2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .mock-can-brand {
+            font-size: 0.78rem;
+            letter-spacing: 0.16em;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .mock-can-sub {
+            font-size: 0.56rem;
+            opacity: 0.9;
+            letter-spacing: 0.05em;
+        }
+
+        .origin-tag {
+            font-size: 0.74rem;
+            color: var(--color-indigo-dark);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .result-desc {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--color-ink);
+            margin-bottom: 16px;
+        }
+
+        /* 風味指標條 */
+        .stat-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .stat-item {
+            display: grid;
+            grid-template-columns: 64px 1fr 36px;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+
+        .stat-label {
+            color: var(--color-ink-muted);
+            font-weight: 500;
+        }
+
+        .stat-bar {
+            height: 7px;
+            background: #EAE7DD;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--color-amber) 0%, var(--color-indigo) 100%);
+            border-radius: 999px;
+            transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .stat-value {
+            text-align: right;
+            font-weight: 700;
+            color: var(--color-indigo-dark);
+        }
+
+        /* 沖泡建議小卡 */
+        .brew-tips {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--color-paper);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .brew-tip {
+            text-align: center;
+        }
+
+        .brew-tip small {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--color-ink-muted);
+            margin-bottom: 2px;
+        }
+
+        .brew-tip strong {
+            font-size: 0.86rem;
+            color: var(--color-indigo-dark);
+        }
+
+        .result-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* 輕提示訊息 (取代 alert) */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--color-indigo-dark);
+            color: var(--color-white);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* 聯絡表單 Modal 彈窗樣式 */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(58, 58, 40, 0.48);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 440px;
+            padding: 28px 24px;
+            box-shadow: 0 20px 48px rgba(58, 58, 40, 0.2);
+            position: relative;
+            transform: translateY(12px);
+            transition: transform 0.25s ease;
+        }
+
+        .modal-overlay.show .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--color-paper);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            color: var(--color-ink-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: #EAE7DD;
+            color: var(--color-indigo-dark);
+        }
+
+        .modal-title {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.25rem;
+            color: var(--color-indigo-dark);
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            font-size: 0.85rem;
+            color: var(--color-ink-muted);
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--color-indigo-dark);
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--color-border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            color: var(--color-ink);
+            background: var(--color-paper);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-amber);
+            background: var(--color-white);
+        }
+
+        .form-group input[readonly] {
+            background: #EEF0E0;
+            color: var(--color-indigo);
+            font-weight: 600;
+        }
+
+        .btn-submit {
+            width: 100%;
+            justify-content: center;
+            margin-top: 6px;
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 背景水墨山形 SVG -->
+    <svg class="bg-mountains" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#5E6440" d="M0,224L60,208C120,192,240,160,360,165.3C480,171,600,213,720,208C840,203,960,149,1080,138.7C1200,128,1320,160,1380,176L1440,192L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        <path fill="#97A648" fill-opacity="0.45" d="M0,288L80,266.7C160,245,320,203,480,202.7C640,203,800,245,960,250.7C1120,256,1280,224,1360,208L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+    </svg>
+
+    <!-- 遊戲主容器 -->
+    <main class="game-wrapper">
+        <!-- 品牌頂欄 -->
+        <header class="brand-bar">
+            <div class="brand-name">
+                <span>BESTEA</span>
+            </div>
+            <span class="seal-tag">佳葉龍茶 GABA 茶</span>
+        </header>
+
+        <!-- 1. 首頁畫面 -->
+        <section class="screen active intro-screen" id="introScreen">
+            <div class="icon-circle">
+                <!-- 極簡茶杯 SVG -->
+                <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#5E6440" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                </svg>
+            </div>
+            <h1 class="serif-title">佳葉龍茶・專屬品味測驗</h1>
+            <p class="intro-desc">
+                天然胺基酸茶飲，日常保健首選。<br>
+                花 30 秒回答 4 個關於生活與味蕾的小問題，<br>
+                為您找到最適合的<strong>「BESTEA 佳葉龍茶」</strong>沖泡與飲用方式。
+            </p>
+            <div class="feature-pills">
+                <div class="feature-pill"><span class="icon">🧠</span><span>放鬆舒壓</span></div>
+                <div class="feature-pill"><span class="icon">🌙</span><span>幫助入睡</span></div>
+                <div class="feature-pill"><span class="icon">✨</span><span>代謝加分</span></div>
+                <div class="feature-pill"><span class="icon">🍵</span><span>低咖啡因</span></div>
+            </div>
+            <button class="btn-primary" id="btnStart">
+                <span>開始尋找我的茶</span>
+                <span>→</span>
+            </button>
+        </section>
+
+        <!-- 2. 測驗題目畫面 -->
+        <section class="screen" id="quizScreen">
+            <div class="progress-wrapper">
+                <div class="progress-meta">
+                    <span id="progressLabel">第 1 題 / 共 4 題</span>
+                    <span id="progressPercent">25%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <h2 class="question-title" id="questionTitle">題目載入中...</h2>
+            <div class="options-grid" id="optionsGrid"></div>
+        </section>
+
+        <!-- 3. 推薦結果畫面 -->
+        <section class="screen" id="resultScreen">
+            <div class="result-header">
+                <span class="result-badge">您的專屬 GABA 茶配方</span>
+                <h2 class="serif-title" id="resName" style="margin-bottom: 2px;">放鬆舒壓・經典佳葉龍茶</h2>
+                <div class="result-en" id="resEn">BESTEA · CLASSIC GABA TEA</div>
+            </div>
+
+            <div class="result-content">
+                <!-- 模擬茶罐視覺 (呼應 BESTEA 綠色圓罐) -->
+                <div class="tea-visual-box">
+                    <div class="mock-can" id="resCan">
+                        <div class="mock-can-lid"></div>
+                        <div class="mock-can-body">
+                            <div class="mock-can-logo">茶</div>
+                            <div class="mock-can-brand">BESTEA</div>
+                            <div class="mock-can-sub" id="resCanSub">佳葉龍茶 GABA</div>
+                        </div>
+                    </div>
+                    <div class="origin-tag" id="resOrigin">天然胺基酸茶飲・日常保健首選</div>
+                </div>
+
+                <div>
+                    <p class="result-desc" id="resDesc"></p>
+                    <div class="stat-list">
+                        <div class="stat-item">
+                            <span class="stat-label">香氣韻味</span>
+                            <div class="stat-bar"><div class="stat-bar-fill" id="barAroma"></div></div>
+                            <span class="stat-value" id="valAroma">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">甘甜滑順</span>
+                            <div class="stat-bar"><div class="stat-bar-fill" id="barSweet"></div></div>
+                            <span class="stat-value" id="valSweet">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">舒壓指數</span>
+                            <div class="stat-bar"><div class="stat-bar-fill" id="barRelax"></div></div>
+                            <span class="stat-value" id="valRelax">0</span>
+                        </div>
+                    </div>
+                    <div class="brew-tips">
+                        <div class="brew-tip">
+                            <small>建議水溫</small>
+                            <strong id="tipTemp">95°C</strong>
+                        </div>
+                        <div class="brew-tip">
+                            <small>浸泡時間</small>
+                            <strong id="tipTime">50 秒</strong>
+                        </div>
+                        <div class="brew-tip">
+                            <small>咖啡因含量</small>
+                            <strong id="tipCaffeine">極低</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-secondary" id="btnCopy">複製我的專屬茶單</button>
+                <button class="btn-primary" id="btnContact">如果有興趣，請跟我聯繫</button>
+                <button class="btn-secondary" id="btnRestart">重新測驗 ↺</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 聯絡表單 Modal -->
+    <div class="modal-overlay" id="contactModal" aria-hidden="true">
+        <div class="modal-card">
+            <button class="modal-close" id="btnCloseModal" aria-label="關閉視窗">×</button>
+            <h3 class="modal-title">如果有興趣，請跟我聯繫</h3>
+            <p class="modal-subtitle">留下您的資訊，我們將為您介紹最適合的佳葉龍茶方案。</p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="inputTea">測驗推薦茶款</label>
+                    <input type="text" id="inputTea" name="recommendedTea" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="inputName">您的姓名 *</label>
+                    <input type="text" id="inputName" name="name" placeholder="請輸入您的姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputPhone">聯絡電話或 LINE ID *</label>
+                    <input type="text" id="inputPhone" name="contact" placeholder="方便我們聯繫您的方式" required>
+                </div>
+                <div class="form-group">
+                    <label for="inputNote">想詢問的內容（選填）</label>
+                    <textarea id="inputNote" name="note" rows="3" placeholder="例如：想了解冷泡茶包、禮盒價格或試喝..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary btn-submit" id="btnSubmitForm">
+                    <span>送出聯繫資訊</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 提示訊息框 -->
+    <div class="toast" id="toast">已複製專屬茶單！</div>
+
+    <script>
+        /* =========================================
+           題目資料庫 (4 道情境選擇題)
+           ========================================= */
+        const QUESTIONS = [
+            {
+                title: '1. 您通常最想在什麼時刻來一杯好茶？',
+                options: [
+                    { emoji: '🌙', title: '傍晚或睡前放鬆', desc: '想卸下整天疲憊，擔心喝茶影響睡眠', scores: { gaba: 2, lishan: 3, shanlinxi: 1 } },
+                    { emoji: '💻', title: '午後工作專注時', desc: '想轉換心情、清爽解膩，補水零負擔', scores: { shanlinxi: 3, alishan: 2 } },
+                    { emoji: '☀️', title: '餐後或早晨醒神', desc: '喜歡輕盈感，順便幫助日常代謝', scores: { alishan: 3, gaba: 1 } },
+                    { emoji: '🛋️', title: '壓力大的任何時刻', desc: '需要一杯溫潤茶湯穩定思緒、舒緩緊繃', scores: { gaba: 3, lishan: 1 } }
+                ]
+            },
+            {
+                title: '2. 您比較偏好哪一種茶湯口感與香氣？',
+                options: [
+                    { emoji: '🍯', title: '溫潤熟果香', desc: '柔和甘醇、不苦不澀，尾韻帶蜜果香', scores: { gaba: 3, lishan: 2 } },
+                    { emoji: '🌸', title: '清雅花果香', desc: '輕盈爽口、入喉回甘生津', scores: { alishan: 3, shanlinxi: 2 } },
+                    { emoji: '🧊', title: '清甜冰涼感', desc: '像泉水般乾淨清甜，完全不刮胃', scores: { shanlinxi: 3, alishan: 1 } },
+                    { emoji: '🔥', title: '微焙暖心韻', desc: '厚實暖胃，適合微涼夜晚慢慢品飲', scores: { lishan: 3, gaba: 2 } }
+                ]
+            },
+            {
+                title: '3. 您平時喝茶的習慣與沖泡方式是？',
+                options: [
+                    { emoji: '🫖', title: '熱水壺現沖', desc: '享受熱騰騰的茶香與完整韻味', scores: { gaba: 2, lishan: 2, alishan: 1 } },
+                    { emoji: '🧴', title: '冷泡隨身帶', desc: '放進冰箱一晚，隔天出門直接喝', scores: { shanlinxi: 3, alishan: 1 } },
+                    { emoji: '⏱️', title: '快速悶泡一杯', desc: '希望簡單方便，短時間就能泡出好喝', scores: { alishan: 2, gaba: 2 } },
+                    { emoji: '🍵', title: '慢慢品飲兩三泡', desc: '喜歡細品茶湯從濃轉甘的層次變化', scores: { lishan: 2, gaba: 2 } }
+                ]
+            },
+            {
+                title: '4. 目前您最希望佳葉龍茶 (GABA) 幫您做到什麼？',
+                options: [
+                    { emoji: '🧠', title: '放鬆舒壓、平靜心情', desc: '高含量天然 GABA 陪伴日常深呼吸', scores: { gaba: 3, shanlinxi: 1 } },
+                    { emoji: '💤', title: '改善睡眠品質', desc: '溫潤低咖啡因，讓夜晚更安穩', scores: { lishan: 3, gaba: 1 } },
+                    { emoji: '✨', title: '促進代謝、輕盈保養', desc: '無糖天然胺基酸茶飲，飲食管理神隊友', scores: { alishan: 3, shanlinxi: 2 } },
+                    { emoji: '💧', title: '取代手搖飲', desc: '清爽好喝無負擔，每天都想喝一杯', scores: { shanlinxi: 3, alishan: 1 } }
+                ]
+            }
+        ];
+
+        /* =========================================
+           茶款推薦資料庫 (BESTEA 佳葉龍茶 4 大喝法)
+           ========================================= */
+        const TEA_DATABASE = {
+            gaba: {
+                id: 'gaba',
+                name: '放鬆舒壓・經典佳葉龍茶',
+                en: 'BESTEA · CLASSIC GABA TEA',
+                origin: '天然胺基酸茶飲・放鬆舒壓首選',
+                boxSub: '經典舒壓・GABA',
+                desc: '這就是最適合您的 BESTEA 招牌佳葉龍茶！富含天然 γ-胺基丁酸 (GABA) 且咖啡因極低，茶湯溫潤甘醇、帶有迷人熟果香。無論是工作壓力大或傍晚想放鬆身心，都能陪您找回平靜節奏。',
+                stats: { aroma: 88, sweet: 92, relax: 98 },
+                temp: '95°C',
+                time: '50 秒',
+                caffeine: '極低'
+            },
+            alishan: {
+                id: 'alishan',
+                name: '代謝加分・清香佳葉龍茶',
+                en: 'BESTEA · FRESH GABA TEA',
+                origin: '天然胺基酸茶飲・輕盈日常保養',
+                boxSub: '清香果韻・輕盈',
+                desc: '建議您以較低水溫與短時間快沖，釋放佳葉龍茶清雅的果韻與花香。茶湯細膩滑順、生津回甘，適合餐後或清晨飲用，幫助促進代謝、輕盈無負擔，讓好心情伴隨一整天。',
+                stats: { aroma: 95, sweet: 88, relax: 90 },
+                temp: '90°C',
+                time: '40 秒',
+                caffeine: '極低'
+            },
+            shanlinxi: {
+                id: 'shanlinxi',
+                name: '冷泡甘甜・清爽佳葉龍茶',
+                en: 'BESTEA · COLD BREW GABA TEA',
+                origin: '天然胺基酸茶飲・清爽零負擔',
+                boxSub: '冷泡甘甜・清爽',
+                desc: '將 BESTEA 佳葉龍茶葉投入常溫水後冷藏 6-8 小時，咖啡因與單寧酸釋出極少，喝起來清甜如蜜、幾乎不苦不澀！非常適合辦公室隨身攜帶，隨時補水、舒緩緊繃思緒。',
+                stats: { aroma: 86, sweet: 94, relax: 96 },
+                temp: '冷泡 4°C',
+                time: '6-8 小時',
+                caffeine: '近乎無'
+            },
+            lishan: {
+                id: 'lishan',
+                name: '幫助入睡・溫潤佳葉龍茶',
+                en: 'BESTEA · NIGHT GABA TEA',
+                origin: '天然胺基酸茶飲・改善睡眠品質',
+                boxSub: '溫潤舒眠・晚安',
+                desc: '建議您以沸水溫壺後稍加悶泡，將佳葉龍茶深層的熟果與溫潤甜香完全釋放。茶性溫和不刮胃，搭配極低咖啡因與豐富 GABA 成分，特別適合在微涼的夜晚溫暖身心、陪伴您安穩入眠。',
+                stats: { aroma: 84, sweet: 96, relax: 99 },
+                temp: '95°C - 98°C',
+                time: '65 秒',
+                caffeine: '極低'
+            }
+        };
+
+        /* =========================================
+           遊戲狀態管理
+           ========================================= */
+        let currentIndex = 0;
+        let userScores = { gaba: 0, alishan: 0, shanlinxi: 0, lishan: 0 };
+        let finalTea = null;
+
+        const introScreen = document.getElementById('introScreen');
+        const quizScreen = document.getElementById('quizScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const progressLabel = document.getElementById('progressLabel');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressFill = document.getElementById('progressFill');
+        const questionTitle = document.getElementById('questionTitle');
+        const optionsGrid = document.getElementById('optionsGrid');
+        const toast = document.getElementById('toast');
+
+        function switchScreen(target) {
+            [introScreen, quizScreen, resultScreen].forEach(el => el.classList.remove('active'));
+            target.classList.add('active');
+        }
+
+        function startGame() {
+            currentIndex = 0;
+            userScores = { gaba: 0, alishan: 0, shanlinxi: 0, lishan: 0 };
+            finalTea = null;
+            switchScreen(quizScreen);
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = QUESTIONS[currentIndex];
+            const total = QUESTIONS.length;
+            const pct = Math.round(((currentIndex + 1) / total) * 100);
+
+            progressLabel.textContent = `第 ${currentIndex + 1} 題 / 共 ${total} 題`;
+            progressPercent.textContent = `${pct}%`;
+            progressFill.style.width = `${pct}%`;
+            questionTitle.textContent = q.title;
+
+            optionsGrid.innerHTML = '';
+            q.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'option-card';
+                btn.innerHTML = `
+                    <div class="option-emoji">${opt.emoji}</div>
+                    <div class="option-text">
+                        <strong>${opt.title}</strong>
+                        <span>${opt.desc}</span>
+                    </div>
+                `;
+                btn.addEventListener('click', () => handleAnswer(opt.scores));
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(scores) {
+            Object.keys(scores).forEach(key => {
+                if (userScores[key] !== undefined) {
+                    userScores[key] += scores[key];
+                }
+            });
+
+            if (currentIndex < QUESTIONS.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            // 找出最高分茶款
+            let bestKey = 'gaba';
+            let maxScore = -1;
+            Object.keys(userScores).forEach(key => {
+                if (userScores[key] > maxScore) {
+                    maxScore = userScores[key];
+                    bestKey = key;
+                }
+            });
+
+            finalTea = TEA_DATABASE[bestKey];
+
+            document.getElementById('resName').textContent = finalTea.name;
+            document.getElementById('resEn').textContent = finalTea.en;
+            document.getElementById('resCanSub').textContent = finalTea.boxSub;
+            document.getElementById('resOrigin').textContent = finalTea.origin;
+            document.getElementById('resDesc').textContent = finalTea.desc;
+            document.getElementById('tipTemp').textContent = finalTea.temp;
+            document.getElementById('tipTime').textContent = finalTea.time;
+            document.getElementById('tipCaffeine').textContent = finalTea.caffeine;
+
+            // 先歸零進度條，再觸發動畫
+            const barAroma = document.getElementById('barAroma');
+            const barSweet = document.getElementById('barSweet');
+            const barRelax = document.getElementById('barRelax');
+            barAroma.style.width = '0%';
+            barSweet.style.width = '0%';
+            barRelax.style.width = '0%';
+
+            switchScreen(resultScreen);
+
+            setTimeout(() => {
+                barAroma.style.width = finalTea.stats.aroma + '%';
+                barSweet.style.width = finalTea.stats.sweet + '%';
+                barRelax.style.width = finalTea.stats.relax + '%';
+                document.getElementById('valAroma').textContent = finalTea.stats.aroma;
+                document.getElementById('valSweet').textContent = finalTea.stats.sweet;
+                document.getElementById('valRelax').textContent = finalTea.stats.relax;
+            }, 80);
+        }
+
+        function copyResult() {
+            if (!finalTea) return;
+            const shareText = `我在「BESTEA 佳葉龍茶」測出的專屬配方是：【${finalTea.name}】\n${finalTea.origin}\n建議沖泡：${finalTea.temp} / ${finalTea.time}\n咖啡因含量：${finalTea.caffeine}`;
+
+            // 使用相容 iFrame 的複製方式
+            const tempInput = document.createElement('textarea');
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('已複製專屬茶單，快分享給朋友吧！');
+            } catch (e) {
+                showToast('複製失敗，請手動選取文字複製');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2600);
+        }
+
+        // 綁定按鈕事件
+        document.getElementById('btnStart').addEventListener('click', startGame);
+        document.getElementById('btnRestart').addEventListener('click', startGame);
+        document.getElementById('btnCopy').addEventListener('click', copyResult);
+
+        /* =========================================
+           聯絡表單與 Google 試算表 (GAS) 串接邏輯
+           ========================================= */
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbysqeS4Rnk9hfpfg6kc9D3pfzNH1JhOBRmFnt6m4eZDFhb669D0mVD-nrRjBQ6yG9SJsg/exec';
+
+        const contactModal = document.getElementById('contactModal');
+        const contactForm = document.getElementById('contactForm');
+        const inputTea = document.getElementById('inputTea');
+        const btnSubmitForm = document.getElementById('btnSubmitForm');
+
+        function openContactModal() {
+            if (finalTea) {
+                inputTea.value = finalTea.name;
+            }
+            contactModal.classList.add('show');
+            contactModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeContactModal() {
+            contactModal.classList.remove('show');
+            contactModal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.getElementById('btnContact').addEventListener('click', openContactModal);
+        document.getElementById('btnCloseModal').addEventListener('click', closeContactModal);
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) closeContactModal();
+        });
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const payload = {
+                timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }),
+                recommendedTea: inputTea.value,
+                name: document.getElementById('inputName').value.trim(),
+                contact: document.getElementById('inputPhone').value.trim(),
+                note: document.getElementById('inputNote').value.trim()
+            };
+
+            if (GAS_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                showToast('請先在程式碼中填入您的 GAS 網頁應用程式網址');
+                return;
+            }
+
+            btnSubmitForm.disabled = true;
+            btnSubmitForm.innerHTML = '<span>資料傳送中...</span>';
+
+            try {
+                // 避開 CORS 錯誤關鍵：
+                // 1. 使用 mode: 'no-cors'
+                // 2. Content-Type 使用 'text/plain;charset=utf-8'（避免觸發 OPTIONS 預檢請求）
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                contactForm.reset();
+                closeContactModal();
+                showToast('已收到您的聯繫資訊，我們將盡快與您聯絡！');
+            } catch (err) {
+                console.error('送出失敗：', err);
+                showToast('傳送發生錯誤，請稍後再試或直接聯繫我們');
+            } finally {
+                btnSubmitForm.disabled = false;
+                btnSubmitForm.innerHTML = '<span>送出聯繫資訊</span>';
+            }
+        });
+    </script>
+</body>
+</html>
